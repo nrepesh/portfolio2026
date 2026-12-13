@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://nrepesh.github.io/portfolio2026/pages/coursework.html</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -31,6 +31,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nrepesh.github.io/portfolio2026/coursework/dl.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nrepesh.github.io/portfolio2026/coursework/ml4t.html</loc>
     <lastmod>2026-10-12</lastmod>
     <priority>0.7</priority>
@@ -39,6 +44,31 @@
     <loc>https://nrepesh.github.io/portfolio2026/coursework/rait.html</loc>
     <lastmod>2026-10-12</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nrepesh.github.io/portfolio2026/coursework/project-dl-cnn.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nrepesh.github.io/portfolio2026/coursework/project-dl-domainnet.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nrepesh.github.io/portfolio2026/coursework/project-dl-generative.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nrepesh.github.io/portfolio2026/coursework/project-dl-mnist.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nrepesh.github.io/portfolio2026/coursework/project-dl-translation.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://nrepesh.github.io/portfolio2026/coursework/project-ml4t-defeat.html</loc>
