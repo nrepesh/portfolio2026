@@ -1,12 +1,12 @@
 /* ============================================
-   Nrepesh Joshi — Portfolio 2026
-   Vanilla JS — No jQuery, No Frameworks
+   Nrepesh Joshi | Portfolio 2026
+   Vanilla JS: no jQuery, no frameworks
    ============================================ */
 
 (function () {
   'use strict';
 
-  // Honoured by every animation below, not just the scroll reveal.
+  // Honored by every animation below, not just the scroll reveal.
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // --- Floating profile links (inner pages only) ---
@@ -105,8 +105,8 @@
     });
 
     // Index loop rather than NodeList.forEach: forEach is missing in exactly
-    // the browser generation that lacks IntersectionObserver, which line 16
-    // already feature-detects for.
+    // the browser generation that lacks IntersectionObserver, which the
+    // scroll reveal above already feature-detects for.
     var navLinks = mobileNav.querySelectorAll('a');
     for (var n = 0; n < navLinks.length; n++) {
       navLinks[n].addEventListener('click', function () {

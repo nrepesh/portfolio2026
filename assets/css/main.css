@@ -17,7 +17,7 @@
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/space-grotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 
 /* ============================================
-   Nrepesh Joshi — Portfolio 2026
+   Nrepesh Joshi | Portfolio 2026
    Design System + All Components
    ============================================ */
 
@@ -335,6 +335,14 @@ h1, h2, h3, h4 {
   height: 17px;
 }
 
+/* Below about 1170px the rail sits on top of the right edge of the 1100px
+   content column. The footer carries the same links at those widths. */
+@media (max-width: 1169px) {
+  .quick-links-rail {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .nav-links {
     display: none;
@@ -376,7 +384,7 @@ h1, h2, h3, h4 {
   overflow: hidden;
 }
 
-/* Compact hero for homepage — fits hero + footer in 100vh */
+/* Compact hero for homepage: fits hero + footer in 100vh */
 .hero-compact {
   min-height: calc(100vh - 120px);
   padding: 88px 24px 24px;
@@ -665,7 +673,7 @@ body.landing-page .hero-cta .btn {
   margin-top: 20px;
 }
 
-/* Stat tiles in the bio block — fills the right column with substance */
+/* Stat tiles in the bio block: fills the right column with substance */
 .bio-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -742,7 +750,7 @@ body.landing-page .hero-cta .btn {
   margin-top: 0;
 }
 
-/* Class card variant — entire card is a link to the per-class page */
+/* Class card variant: the entire card is a link to the per-class page */
 .class-card {
   text-decoration: none;
   color: inherit;
@@ -1315,7 +1323,7 @@ body.landing-page .hero-cta .btn {
 }
 
 /* ======================================================================
-   Inner-page header-strip — full-width patterned band below the nav with
+   Inner-page header strip: full-width patterned band below the nav with
    the page label + h1 over it; content below sits on plain dark bg.
    ====================================================================== */
 body.header-strip .page-header {
@@ -1341,7 +1349,7 @@ body.header-strip .page-header::before {
   background: rgba(10, 10, 15, 0.72);
   pointer-events: none;
 }
-/* Soft gradient fade at the bottom edge — strip dissolves into the page bg */
+/* Soft gradient fade at the bottom edge: the strip dissolves into the page bg */
 body.header-strip .page-header::after {
   content: '';
   position: absolute;
@@ -1374,7 +1382,7 @@ body.header-strip .project-grid {
   position: relative;
 }
 
-/* Landing footer: single-row, semi-transparent bar — image shows through dimly */
+/* Landing footer: single-row, semi-transparent bar; the image shows through dimly */
 /* Same problem as the hero wash: the footer bar sits over the light lower band
    of background.jpg, putting its links at 3.95:1. 0.85 clears AA. */
 body.landing-page .footer {
@@ -1402,7 +1410,7 @@ body.landing-page .footer-social {
   gap: 16px;
 }
 body.landing-page .footer::before {
-  display: none; /* drop the gradient divider — redundant on the bar variant */
+  display: none; /* drop the gradient divider, redundant on the bar variant */
 }
 /* --text-muted is calibrated against the flat --bg. On the landing page the
    footer bar sits over the light lower band of background.jpg, so the effective

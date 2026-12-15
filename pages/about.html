@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About | Nrepesh Joshi</title>
-  <meta name="description" content="Nrepesh Joshi, ML team lead at TackleAI since 2020, building on-premise document and LLM systems. Experience, Georgia Tech OMSCS coursework, education and skills." />
+  <meta name="description" content="Nrepesh Joshi, ML team lead at TackleAI, building on-premise document and LLM systems since 2020. Experience, Georgia Tech OMSCS coursework, education and skills." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="About | Nrepesh Joshi" />
-  <meta property="og:description" content="Nrepesh Joshi, ML team lead at TackleAI since 2020, building on-premise document and LLM systems. Experience, Georgia Tech OMSCS coursework, education and skills." />
+  <meta property="og:description" content="Nrepesh Joshi, ML team lead at TackleAI, building on-premise document and LLM systems since 2020. Experience, Georgia Tech OMSCS coursework, education and skills." />
   <meta property="og:url" content="https://nrepesh.github.io/portfolio2026/pages/about.html" />
   <meta property="og:image" content="https://nrepesh.github.io/portfolio2026/images/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -89,7 +89,7 @@ c-1.60059 2.2998 -1.60059 4.89941 0 5.89941z"/></symbol></svg>
     <div class="bio">
       <img src="../images/nrepesh.jpg" alt="Nrepesh Joshi" class="bio-photo" width="640" height="640" />
       <div class="bio-text">
-        <p>Second hire on the ML team at TackleAI in 2020, now leading it: data, models, deployment and monitoring, end to end. The inputs are messy scans, the compliance bar is HIPAA, and everything runs on-premise for the country's largest law firms so the records it processes never reach a hosted model. The hard part is rarely the model; it is making it fast and cheap enough to ship.</p>
+        <p>Second hire on the ML team at TackleAI in 2020, now leading it: data, models, deployment and monitoring, end to end. I work directly with the world's largest law firms, turning their legal and medical use cases into AI that runs on-premise, air-gapped sites included, so client records never reach a hosted model. The inputs are messy scans and the compliance bar is HIPAA.</p>
         <div class="bio-stats">
           <div class="bio-stat">
             <span class="bio-stat-num">5</span>
@@ -105,7 +105,7 @@ c-1.60059 2.2998 -1.60059 4.89941 0 5.89941z"/></symbol></svg>
           </div>
           <div class="bio-stat">
             <span class="bio-stat-num">25&times;</span>
-            <span class="bio-stat-label">LLM inference speedup</span>
+            <span class="bio-stat-label">faster LLM workflows</span>
           </div>
         </div>
         <a href="../resume/nrepesh-joshi-resume.pdf" class="btn btn-secondary btn-small bio-resume" download>
@@ -126,30 +126,25 @@ c-1.60059 2.2998 -1.60059 4.89941 0 5.89941z"/></symbol></svg>
         <h3>Machine Learning Team Lead</h3>
         <p class="timeline-date">TackleAI · Mar 2023 - Present</p>
         <ul>
-          <li>Hired and lead a team of 5 ML engineers driving 90% of revenue in a critical quarter</li>
-          <li>Fine-tuned and benchmarked TackleVision's OCR engine to 86.1 on olmOCR-bench across 8,413 tests</li>
-          <li>Shipped the company's first production LLM systems, replacing LangChain and vector DBs for a 25x speedup</li>
-          <li>Built the team's ML platform and shared packages for OCR, file handling and agentic LLM templates</li>
-          <li>Built an autolabeler on idle overnight GPU capacity and lifted object detection 30% with synthetic data</li>
-          <li>Stood up air-gapped on-premise infrastructure at a law client's site</li>
-          <li>Scaled computer vision and NLP redaction models to 250K+ documents per day in production</li>
-          <li>Own the production bar for AI-assisted code, cutting per-document processing from 2 hours to 15 minutes</li>
-          <li>Architected pipelines processing 3M+ patient records under HIPAA, classifying documents with LayoutLMv3</li>
-          <li>Designed async gRPC and WebSocket architecture serving multimodal LLMs on vLLM in real time</li>
+          <li>Hired and now lead a team of 5 ML engineers whose work drove 90% of company revenue in a critical quarter, and 60% since</li>
+          <li>Designed and built Milo, TackleAI's AI product for medical records and the agentic harness behind Medical Record Review and TackleClaims: #1 on a public clinical-chart benchmark</li>
+          <li>Measured every Milo change with paired evals on held-out data; with the same model, the harness beat MedAgentBench's own agent loop by 16 points</li>
+          <li>Redesigned the LLM gateway for 72 self-hosted GPUs and about 5M generations every two weeks, putting live traffic ahead of batch; halved time to first token and doubled prompt throughput</li>
+          <li>Fine-tuned TackleVision's OCR engine to 86.1 on olmOCR-bench, the highest independently reproducible score published</li>
+          <li>Shipped the company's first production LLM systems, trading LangChain and vector DBs for custom similarity search: 25x faster</li>
+          <li>Scaled redaction models to 250K+ documents a day for class action litigation, including opioid crisis productions</li>
+          <li>Cut per-document processing from 2 hours to 15 minutes while owning the production bar for AI-assisted code</li>
         </ul>
       </div>
       <div class="timeline-item">
         <h3>Machine Learning Engineer</h3>
         <p class="timeline-date">TackleAI · Oct 2020 - Mar 2023</p>
         <ul>
-          <li>Trained the bounding-box, instance and semantic segmentation models that carried the platform through its seed round</li>
-          <li>Built image retrieval on feature-extractor embeddings and custom LSH, holding 92% accuracy across 1M+ images</li>
-          <li>Ported a Kinesis video pipeline from Python to Java, taking a lagging feed to real time</li>
-          <li>Consolidated a multi-model inference pipeline into a single ensemble call, 75% faster</li>
-          <li>Fine-tuned spaCy DistilBERT for named entity recognition, reaching an F1 of 97%</li>
-          <li>Migrated spaCy NLP models to Triton Server, cutting vRAM usage 95%</li>
-          <li>Reduced manual labeling 85% with HDBSCAN clustering and dimensionality reduction</li>
-          <li>Established CI/CD for gRPC and REST model deployment on AWS using ECS, ECR and Lambda</li>
+          <li>Trained the segmentation models that carried the platform through its seed round</li>
+          <li>Built image retrieval over a 1M+ image corpus on custom LSH vector spaces, holding 92% accuracy</li>
+          <li>Merged a multi-model inference pipeline into one ensemble call, 75% faster</li>
+          <li>Migrated NLP models to Triton Server, cutting VRAM 95% and freeing capacity for more models</li>
+          <li>Cut manual labeling 85% with unsupervised clustering and dimensionality reduction</li>
         </ul>
       </div>
     </div>
@@ -169,14 +164,9 @@ c-1.60059 2.2998 -1.60059 4.89941 0 5.89941z"/></symbol></svg>
           <p class="edu-detail">Jan 2026 - Present</p>
         </div>
         <div class="edu-card">
-          <h3>Fourth Brain</h3>
-          <p class="edu-degree">MLOps and Systems Program, backed by Andrew Ng</p>
-          <p class="edu-detail">Nov 2021 - Feb 2022</p>
-        </div>
-        <div class="edu-card">
           <h3>Knox College</h3>
           <p class="edu-degree">BS Computer Science & Physics, Magna Cum Laude</p>
-          <p class="edu-detail">Sept 2016 - June 2020</p>
+          <p class="edu-detail">Sep 2016 - Jun 2020</p>
           <p class="edu-note">GPA 3.77/4.0 · CS GPA 4.0 · Scholarships: Ellen Browning Scripps, Service & Leadership, Knox Grant</p>
         </div>
       </div>
@@ -225,10 +215,10 @@ c-1.60059 2.2998 -1.60059 4.89941 0 5.89941z"/></symbol></svg>
       <div class="skills-category">
         <h3>ML & AI</h3>
         <div class="skill-pills">
-          <span class="skill-pill">TensorFlow</span>
-          <span class="skill-pill">Keras</span>
           <span class="skill-pill">PyTorch</span>
           <span class="skill-pill">Hugging Face</span>
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">Keras</span>
           <span class="skill-pill">spaCy</span>
           <span class="skill-pill">LayoutLMv3</span>
           <span class="skill-pill">HDBSCAN</span>
@@ -241,12 +231,12 @@ c-1.60059 2.2998 -1.60059 4.89941 0 5.89941z"/></symbol></svg>
         <h3>LLMs & GenAI</h3>
         <div class="skill-pills">
           <span class="skill-pill">vLLM</span>
-          <span class="skill-pill">LangChain</span>
-          <span class="skill-pill">LlamaIndex</span>
           <span class="skill-pill">OpenAI</span>
           <span class="skill-pill">RAG</span>
           <span class="skill-pill">Vector search</span>
-          <span class="skill-pill">Agentic workflows</span>
+          <span class="skill-pill">Agents</span>
+          <span class="skill-pill">LLM evals</span>
+          <span class="skill-pill">MCP</span>
         </div>
       </div>
       <div class="skills-category">
