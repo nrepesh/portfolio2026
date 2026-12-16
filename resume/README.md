@@ -1,5 +1,4 @@
 # Resume
 
-Place `nrepesh-joshi-resume.pdf` in this folder.
-
-The download button on `about.html` already points to `resume/nrepesh-joshi-resume.pdf`.
+`nrepesh-joshi-resume.pdf` is the resume the site links to from the landing page, the About
+page and the side rail. It is exported from a Word source kept outside this repo.

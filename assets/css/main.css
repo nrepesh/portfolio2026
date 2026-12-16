@@ -1,17 +1,4 @@
-/* --- Self-hosted fonts ------------------------------------------------------
-   Was three families from fonts.googleapis.com: an extra origin, a DNS and TLS
-   handshake, and a render-blocking stylesheet on every page. Same woff2 files,
-   served from this origin. Latin subset only - nothing in the content uses the
-   latin-ext range. font-display:swap preserved.
-
-   These are VARIABLE fonts. The original download saved the same file once per
-   weight - eight @font-face rules pointing at eight URLs, of which only three
-   were distinct files (verified byte-identical by hash). The browser fetched
-   each URL separately: ~225 KB over 6 requests for ~100 KB of unique bytes.
-   One face per family with a weight range renders identically and downloads
-   each file once. Confirmed the wght axis actually responds by rasterising
-   each family at 400/500/700 and comparing ink coverage - JetBrains Mono needs
-   the pixel test rather than an advance-width test, being monospace.          */
+/* --- Self-hosted variable fonts (latin subset) --- */
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/jetbrains-mono-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/space-grotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
@@ -29,16 +16,12 @@
   --border: #1E1E2E;
   --text-primary: #F0F0F0;
   --text-secondary: #A09897;
-  /* Dim text used to be --text-secondary multiplied by an opacity, which put six
-     rules between 3.15:1 and 4.34:1 - under AA. A real token measures 5.31:1 on
-     --bg, so contrast is a value that can be checked rather than a product of two. */
+  /* Dim text, 5.31:1 on --bg */
   --text-muted: #8A8382;
   --accent: #C9FB50;
-  --accent-rgb: 201, 251, 80;
   --accent-dim: rgba(201, 251, 80, 0.08);
   --accent-glow: 0 0 20px rgba(201, 251, 80, 0.18);
-  /* The one palette colour that used to be hardcoded, so it could not be
-     restyled from here. Lightened from #C44444 (4.0:1) to clear AA. */
+  /* Regressions in results tables */
   --negative: #D25A5A;
   --max-width: 1100px;
   --radius: 8px;
@@ -47,29 +30,20 @@
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* --- Type scale ---------------------------------------------------------
-     Was 13 static sizes, nine of them inside a 5.3px band, with three pairs
-     less than half a pixel apart. Collapsed to six steps; every merge moves a
-     value by =<0.9px. The clamp() ramp below is unchanged - it was already a
-     coherent four-step scale and is the part of the type system that worked. */
+  /* --- Type scale --- */
   --fs-xs:   0.75rem;    /* 12px    mono meta, tags, pills, captions */
   --fs-sm:   0.875rem;   /* 14px    nav, card body, inline links     */
   --fs-md:   1rem;       /* 16px    body, lead paragraphs            */
-  --fs-lg:   1.125rem;   /* 18px    edu-card headings                */
   --fs-xl:   1.3125rem;  /* 21px    timeline headings, section-title */
-  --fs-2xl:  1.625rem;   /* 26px    stat numerals                    */
 
-  /* --- Spacing scale ------------------------------------------------------
-     Was 28 distinct values, 16 off the 8px grid and 7 off even a 4px grid. */
+  /* --- Spacing scale --- */
   --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
   --space-6: 24px;  --space-8: 32px;  --space-10: 40px; --space-14: 56px;
   --space-20: 80px;
 
-  /* --- Measure ------------------------------------------------------------
-     Was seven unnamed content widths between 600 and 820px. */
+  /* --- Measure --- */
   --measure-narrow: 600px;
   --measure: 780px;
-  --measure-wide: 820px;
 }
 
 /* --- Reset --- */
@@ -95,19 +69,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Landing page: fills the viewport, but never traps content ------------------
-   Was `height:100vh` + `overflow:hidden`, which is a hard clip with no escape.
-   Content fits at normal desktop zoom, so this looked safe - but 100vh resolves
-   to the LARGE viewport on mobile, i.e. the height the page would have if the
-   browser toolbar were collapsed. Under a visible toolbar the real viewport is
-   ~110px shorter, the footer lands below it, and overflow:hidden means there is
-   no way to scroll to it. Measured: footer bottom 657px, visible area 557px,
-   scrollable by 0px. What was unreachable is the entire contact surface -
-   email, LinkedIn, GitHub. Browser zoom at 200% does the same thing.
-
-   `min-height:100svh` uses the SMALL viewport (toolbar visible), so the page
-   still fills the screen, and dropping the clip lets anything that outgrows it
-   scroll normally. No visible change at any size where content already fits.  */
+/* Landing page fills the small viewport and scrolls if content outgrows it */
 body.landing-page {
   min-height: 100vh;
   min-height: 100svh;
@@ -119,9 +81,7 @@ body.landing-page .hero-compact {
   min-height: 0;
 }
 
-/* The landing page is a flex column and the hero grows to fill it. The <main>
-   landmark added for accessibility sits between the two, so it has to pass the
-   flex context through rather than swallow it. */
+/* <main> passes the flex column through to the hero */
 body.landing-page > main {
   flex: 1 1 auto;
   min-height: 0;
@@ -223,10 +183,7 @@ h1, h2, h3, h4 {
 }
 
 /* Hamburger */
-/* Was 32x24 - the only route to every other page on a phone, at roughly half
-   the 44x44 guidance and exactly on the 24x24 AA floor. The bars are unchanged
-   at 24x2; the hit area grew around them, and the negative margin keeps them
-   optically where they were against the nav's right edge. */
+/* 44x44 hit area; the negative margin keeps the bars on the nav edge */
 .nav-hamburger {
   display: none;
   flex-direction: column;
@@ -294,8 +251,7 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
 }
 
-/* Fixed shortcuts on inner pages. The translucent surface changes subtly as
-   it passes over the patterned header and the plain page background. */
+/* Fixed profile links on inner pages */
 .quick-links-rail {
   position: fixed;
   top: 50%;
@@ -335,8 +291,7 @@ h1, h2, h3, h4 {
   height: 17px;
 }
 
-/* Below about 1170px the rail sits on top of the right edge of the 1100px
-   content column. The footer carries the same links at those widths. */
+/* Hidden where it would cover the 1100px column; the footer has the same links */
 @media (max-width: 1169px) {
   .quick-links-rail {
     display: none;
@@ -371,6 +326,11 @@ h1, h2, h3, h4 {
 .cursor-halo.visible {
   opacity: 1;
 }
+@media (hover: none) {
+  .cursor-halo {
+    display: none;
+  }
+}
 
 /* --- Hero --- */
 .hero {
@@ -398,13 +358,7 @@ body.landing-page {
   background-repeat: no-repeat;
 }
 
-/* Uniform dark wash so white text reads against the light image */
-/* background.jpg is a light render whose centre is a near-white glow, and it is
-   positioned center/center - so centred hero text sits on the brightest part of
-   the image by construction. Sampling the actual pixels behind the subtitle
-   gives rgb(228-236); through a 0.6 wash that is 4.42:1 at 1920x1080 and
-   4.46:1 at 390x844, both under AA. 0.68 clears every hero element even over a
-   pure-white pixel, and the difference is barely perceptible. */
+/* Dark wash so white text reads over the light image; 0.68 holds AA */
 body.landing-page::before {
   content: '';
   position: fixed;
@@ -421,9 +375,7 @@ body.landing-page .footer {
   z-index: 1;
 }
 
-/* This rule exists to brighten the subtitle for the image behind it, but the
-   12% transparency dragged it BELOW plain --text-primary - the mitigation was
-   the thing breaking it. Solid, and the deeper wash above does the work. */
+/* Subtitle at full text color over the image */
 body.landing-page .hero-subtitle {
   color: var(--text-primary);
 }
@@ -525,8 +477,6 @@ body.landing-page .hero-cta .btn {
   color: var(--text-primary);
   background: transparent;
   cursor: pointer;
-  /* border-color was missing, so .btn-secondary's border snapped to accent
-     while its background faded in. */
   transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s;
   text-decoration: none;
 }
@@ -555,8 +505,6 @@ body.landing-page .hero-cta .btn {
 /* --- Skills Strip --- */
 
 
-
-
 /* --- Page Header --- */
 .page-header {
   padding: 140px 24px 60px;
@@ -573,10 +521,7 @@ body.landing-page .hero-cta .btn {
   font-weight: 400;
 }
 
-/* Standfirst under the page title. The three section pages went h1 -> invisible
-   h2 -> grid, so nothing told the reader that every card on them is dated
-   2019-2020 - and ml.html was the landing page's primary call to action.
-   Aligned to the grid below rather than centred, so it reads as a lead line. */
+/* Standfirst under the page title, aligned to the grid */
 .page-intro {
   max-width: var(--max-width);
   margin: 0 auto var(--space-8);
@@ -637,8 +582,7 @@ body.landing-page .hero-cta .btn {
   margin: 0 auto;
 }
 
-/* Hybrid section heading: "// 02. label ────── Heading" on one line.
-   Replaces the old (divider + label + h2) trio with one cohesive bar. */
+/* Section heading bar: label, hairline and heading on one line */
 .section-heading {
   display: flex;
   align-items: baseline;
@@ -666,7 +610,6 @@ body.landing-page .hero-cta .btn {
   margin-left: 4px;
 }
 
-/* Legacy divider (still hidden if any page reintroduces it) */
 
 /* Inline resume CTA inside the bio block */
 .bio-resume {
@@ -816,9 +759,6 @@ body.landing-page .hero-cta .btn {
 .class-meta-row .back-link:hover {
   color: var(--accent);
 }
-/* max-width was 760px, but every one of the 14 detail pages writes
-   class="class-description prose", and .prose (780px, later, same specificity)
-   always won - two measure values 20px apart, one of which never applied. */
 .class-description {
   color: var(--text-secondary);
   font-size: var(--fs-md);
@@ -830,8 +770,7 @@ body.landing-page .hero-cta .btn {
   color: var(--text-muted);
 }
 
-/* Slim link to a class syllabus PDF, centered on an accent hairline that
-   seams the class blurb off from the project grid. Rule matches .footer::before. */
+/* Syllabus link centered on an accent hairline between the class blurb and the grid */
 .syllabus-seam {
   position: relative;
   display: flex;
@@ -879,18 +818,6 @@ body.landing-page .hero-cta .btn {
   color: var(--text-muted);
   padding-left: var(--space-3);
   border-left: 1px solid var(--border);
-}
-
-/* Empty-state on a class page before any projects are documented */
-.coursework-empty {
-  grid-column: 1 / -1;
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  text-align: center;
-  padding: var(--space-8) var(--space-6);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
 }
 
 /* --- Bio Section (About) --- */
@@ -1022,8 +949,7 @@ body.landing-page .hero-cta .btn {
   color: var(--accent);
 }
 
-/* Secondary card facts - GPA, honors, scholarships. Accent is reserved for the
-   date line, so a second accent-coloured row would compete with it. */
+/* Secondary card facts: GPA, honors, scholarships */
 .edu-card .edu-note {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
@@ -1047,12 +973,6 @@ body.landing-page .hero-cta .btn {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-}
-
-.community-item i {
-  color: var(--accent);
-  margin-top: 4px;
-  flex-shrink: 0;
 }
 
 .community-item span {
@@ -1188,9 +1108,7 @@ body.landing-page .hero-cta .btn {
   margin-top: auto;
 }
 
-/* Was a 23px-tall target with no padding - on the three section pages it was
-   the ONLY way to open a project. 44px tall now; the text position is
-   unchanged, the hit area grew around it. */
+/* 44px-tall hit area */
 .project-links a {
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -1237,8 +1155,7 @@ body.landing-page .hero-cta .btn {
   background: var(--accent);
 }
 
-/* One line of judgement per project - the part that is the author's rather
-   than the assignment's. Deliberately capped at a single sentence. */
+/* One-line closing note per project */
 .project-note {
   border-left: 2px solid var(--accent);
   padding-left: 14px;
@@ -1250,20 +1167,9 @@ body.landing-page .hero-cta .btn {
   font-style: italic;
 }
 
-/* --- Coursework project cards: the whole card is the click target ---------
-   These cards link to a per-project page. Previously only the title text was
-   clickable, which nobody could be expected to guess. The title link's ::after
-   is stretched over the entire card, and .project-links is raised above it so
-   the mailto and "More info" links stay independently clickable. Scoped to
-   .coursework-grid so the ml/software/physics cards are untouched.
-   Trade-off: the stretched overlay means card text is not selectable.        */
-/* Unscoped from .coursework-grid ------------------------------------------
-   This pattern only ever applied on the two class pages. The three section
-   pages (ml, software, physics) render the same .project-card with the same
-   global :hover lift, accent border and glow - but had no .project-card-link
-   anywhere, so 30 cards looked clickable and were not; the only real target
-   was a 23px-tall text link. Dropping the scope makes the stretched hit area
-   work wherever a .project-card-link is present. */
+/* --- Project cards: the whole card is the click target ---
+   The title link's ::after covers the card and .project-links sits above it,
+   so its links stay clickable. Card text is not selectable as a result. */
 .project-card {
   position: relative;
 }
@@ -1292,8 +1198,7 @@ body.landing-page .hero-cta .btn {
   row-gap: var(--space-2);
 }
 
-/* Explicit affordance, so the card reads as clickable instead of relying on
-   the user discovering it. Mirrors .class-link on the coursework index. */
+/* Visible "More info" affordance; mirrors .class-link */
 .project-more {
   margin-left: auto;
   transition: color 0.2s, gap 0.2s;
@@ -1304,8 +1209,7 @@ body.landing-page .hero-cta .btn {
   gap: 10px;
 }
 
-/* Keyboard parity: tabbing to the title should light the card the same way
-   hovering does, and show a visible ring on the stretched hit area. */
+/* Keyboard focus lights the card like hover and rings the hit area */
 .project-card:focus-within {
   border-color: var(--accent);
   box-shadow: var(--accent-glow);
@@ -1331,10 +1235,7 @@ body.header-strip .page-header {
   margin: 0;
   padding: 160px 0 100px;
   position: relative;
-  /* Was background.jpg (2560x2560, 172 KB) driving a band roughly 1600x420 that
-     is then covered by a 72% black wash - 6.55 Mpx decoded, about 26 MB of RGBA,
-     for detail that does not survive the wash. This derivative is 1600x560.
-     The landing page still uses the full-resolution original, where it earns it. */
+  /* 1600x560 derivative of background.jpg */
   background-image: url('../../images/background-strip.jpg');
   background-size: cover;
   background-position: center 30%;
@@ -1383,8 +1284,7 @@ body.header-strip .project-grid {
 }
 
 /* Landing footer: single-row, semi-transparent bar; the image shows through dimly */
-/* Same problem as the hero wash: the footer bar sits over the light lower band
-   of background.jpg, putting its links at 3.95:1. 0.85 clears AA. */
+/* 0.85 keeps footer links above AA over the image */
 body.landing-page .footer {
   padding: 10px 24px;
   background: rgba(var(--bg-rgb), 0.85);
@@ -1412,10 +1312,7 @@ body.landing-page .footer-social {
 body.landing-page .footer::before {
   display: none; /* drop the gradient divider, redundant on the bar variant */
 }
-/* --text-muted is calibrated against the flat --bg. On the landing page the
-   footer bar sits over the light lower band of background.jpg, so the effective
-   ground is lighter and the muted grey lands at 4.19:1. Measured over the
-   brightest pixel behind it, --text-secondary holds 5.15:1 here. */
+/* Over the image, --text-secondary holds AA where --text-muted would not */
 body.landing-page .footer-copy {
   color: var(--text-secondary);
 }
@@ -1482,16 +1379,11 @@ body.landing-page .footer-copy {
   color: var(--accent);
 }
 
-/* Was --text-secondary at 0.6 opacity = 3.15:1, the worst on the site, on all
-   22 pages. Six rules used stacked opacity this way; all now use --text-muted. */
 .footer-copy {
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
-/* The AOS CDN was removed and replaced with two local rules further down; this
-   block was left behind and is fully overridden by the `transition` shorthand
-   there, which resets transition-duration. Deleted. */
 
 /* --- Utilities --- */
 .sr-only {
@@ -1506,20 +1398,9 @@ body.landing-page .footer-copy {
 }
 
 
-
-/* --- Coursework Project Learning Notes --- */
-
-
-/* --- Print hidden --- */
-@media print {
-  .nav, .footer, .quick-links-rail { display: none; }
-}
-
-/* --- Reveal on scroll ------------------------------------------------------
-   Replaces the AOS library (aos.css + aos.js from unpkg, loaded on all 22
-   pages) with the two rules it was actually being used for. The [data-aos]
-   markup is unchanged; main.js adds .aos-in via IntersectionObserver.
-   No-JS and reduce-motion users get the content immediately, unanimated.     */
+/* --- Reveal on scroll ---
+   main.js adds .aos-in as each [data-aos] block scrolls into view. Every page
+   carries a <noscript> override, and print shows everything. */
 [data-aos] {
   opacity: 0;
   transform: translateY(20px);
@@ -1531,16 +1412,8 @@ body.landing-page .footer-copy {
   transform: none;
 }
 
-/* Reduced motion --------------------------------------------------------
-   This block used to cover [data-aos] only, while three animations ran
-   regardless. The typewriter is the clearest case: main.js correctly skips the
-   typing for reduced-motion users and then still appends the cursor element,
-   which carries `animation: blink 1s infinite` - so someone who asked for less
-   motion got an indefinitely blinking element on the homepage.
-
-   The .hero-content rule matters twice over: heroFadeIn starts at opacity:0 and
-   depends on the animation to reveal it, so suppressing animation without
-   restoring opacity would leave the entire hero invisible. */
+/* --- Reduced motion ---
+   heroFadeIn starts at opacity 0, so the hero gets its opacity back here. */
 @media (prefers-reduced-motion: reduce) {
   [data-aos] {
     opacity: 1;
@@ -1568,10 +1441,7 @@ body.landing-page .footer-copy {
   }
 }
 
-/* --- Inline SVG icons ------------------------------------------------------
-   Replaces the Font Awesome CDN stylesheet and its font downloads. Each page
-   inlines only the symbols it uses. Sized in em so icons track their adjacent
-   text, and filled with currentColor so every existing hover rule still works. */
+/* --- Inline SVG icons: sized in em, filled with currentColor --- */
 .icon {
   width: 1em;
   height: 1em;
@@ -1580,9 +1450,7 @@ body.landing-page .footer-copy {
   flex-shrink: 0;
 }
 
-/* --- Skip link -------------------------------------------------------------
-   Keyboard users otherwise tab through the whole nav on every page. Hidden
-   until focused, then pinned top-left over the nav.                          */
+/* --- Skip link: hidden until focused --- */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -1602,9 +1470,6 @@ body.landing-page .footer-copy {
 
 /* ==========================================================================
    Project detail pages
-   These pages originally carried everything inline - 424 style attributes
-   across 22 pages, from only 31 distinct declarations. The classes below
-   replace them. Keep using these rather than reintroducing inline styles.
    ========================================================================== */
 
 .section-title {
@@ -1613,18 +1478,12 @@ body.landing-page .footer-copy {
 }
 
 /* Breadcrumb separator between crumb links */
-/* Was var(--border) - a border token used as a text colour, measuring 1.2:1.
-   28 separators across 14 pages, invisible to everyone, while screen readers
-   still announced "slash". Now legible, and marked decorative so AT skips it. */
+/* Decorative: legible, but skipped by screen readers */
 .crumb-sep {
   color: var(--text-muted);
 }
 
-/* Inline SVG sprite holder, hidden but present in the DOM.
-   display:none works everywhere current, but the historically safe pattern for
-   a <use> sprite is zero-size + overflow hidden - some engines have declined to
-   resolve <use> into a display:none subtree, which would wipe every icon on
-   every page at once. Cheap insurance for a single-point-of-failure element. */
+/* SVG sprite holder: zero-size rather than display:none so <use> always resolves */
 .icon-sprite {
   position: absolute;
   width: 0;
@@ -1665,13 +1524,7 @@ body.landing-page .footer-copy {
 }
 
 /* Stat tile row on a detail page */
-/* Was grid-template-columns with no display:grid, so it was inert unless
-   .bio-stats supplied the grid - hence the three-class incantation
-   "bio-stats stat-row stat-row-single" at every call site, two of whose
-   declarations override each other. Worse: at equal specificity but 900 lines
-   later, it beat .bio-stats' own max-width:768px rule at EVERY width, so three
-   stat tiles stayed in three columns on a 375px phone (~102px each, wrapping
-   the labels). Self-sufficient now, with its own breakpoint after it. */
+/* Self-contained grid with its own breakpoint */
 .stat-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1724,11 +1577,7 @@ body.landing-page .footer-copy {
   text-align: left;
 }
 
-/* The label column is now <th scope="row"> rather than <td>, so a screen
-   reader announces "Benchmark, Cum. Return, 1.23%" instead of a bare figure
-   with no indication of which strategy it belongs to. These two rules keep it
-   rendering exactly as the <td> did - the <th> defaults (bold, centred) are
-   what would otherwise change. */
+/* Row labels are <th scope="row">; render them like data cells */
 .results-table tbody th[scope="row"] {
   padding: 10px 12px;
   text-align: left;
@@ -1739,10 +1588,7 @@ body.landing-page .footer-copy {
   text-transform: none;
 }
 
-/* Paired in-sample / out-of-sample tables had byte-identical headers and no
-   accessible name, so they were two anonymous tables in a screen reader's
-   table list - on pages where that distinction is the entire point. The
-   caption replaces a <p> that sat directly above and styles to match it. */
+/* Captions name each table for screen readers */
 .results-table caption {
   caption-side: top;
   text-align: left;
@@ -1773,37 +1619,18 @@ body.landing-page .footer-copy {
   font-weight: 600;
 }
 
-/* --- Section spacing overrides -------------------------------------------
-   These six were derived from whatever the 424 removed inline styles happened
-   to contain, not designed as a scale - directional but not axial (.pt-0 with
-   no .pb-0, .mb-16 with no .mt-16), and offering only 0/8/16, so the reachable
-   inter-section gaps were {0, 8, 16, 48, 56, 96}: non-monotonic and unrelated
-   to any scale. That gap is the pressure that produced the off-grid values
-   elsewhere. Completed on the token scale below; the original six keep their
-   exact values, so nothing that uses them moves. */
+/* --- Spacing utilities --- */
 .pt-0 { padding-top: 0; }
-.pb-0 { padding-bottom: 0; }
 .pt-8 { padding-top: var(--space-2); }
 .pb-8 { padding-bottom: var(--space-2); }
-.pt-16 { padding-top: var(--space-4); }
-.pb-16 { padding-bottom: var(--space-4); }
-.pt-24 { padding-top: var(--space-6); }
-.pb-24 { padding-bottom: var(--space-6); }
 
 .mt-8 { margin-top: var(--space-2); }
 .mb-8 { margin-bottom: var(--space-2); }
-.mt-16 { margin-top: var(--space-4); }
 .mb-16 { margin-bottom: var(--space-4); }
-.mt-24 { margin-top: var(--space-6); }
-.mb-24 { margin-bottom: var(--space-6); }
 
 .accent { color: var(--accent); }
 
-/* --- Keyboard focus -------------------------------------------------------
-   Only the skip link and the coursework cards had focus styling, so tabbing
-   through the nav, footer, buttons and project links was invisible. One ring
-   for everything focusable, shown only for keyboard users via :focus-visible.
-   Colours are the accent on the dark surface, which measures 16.4:1.        */
+/* --- Keyboard focus: one ring for everything focusable --- */
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -1816,23 +1643,12 @@ body.landing-page .footer-copy {
   outline-offset: 2px;
 }
 
-/* Cards already draw their own ring on the stretched hit area. Unscoped along
-   with the rest of the stretched-link pattern, or the section-page cards would
-   draw both this global ring and the ::after one. */
+/* Cards draw their ring on the stretched hit area instead */
 .project-card-link:focus-visible {
   outline: none;
 }
 
-/* --- Mobile vertical rhythm -----------------------------------------------
-   Every one of the existing media queries changes only grid-template-columns
-   or display - not a single padding or font-size responds, so the vertical
-   rhythm was frozen at desktop values all the way down to 320px. The worst
-   case was body.header-strip .page-header at 160px top + 100px bottom: 260px
-   of fixed empty band, 39% of a 667px phone viewport, before any content.
-
-   Placed last so it lands after the rules it moderates, and kept to the two
-   breakpoints already used most (768 for stacking, 900 for grids) rather than
-   adding to the four that were in play.                                      */
+/* --- Mobile vertical rhythm --- */
 @media (max-width: 768px) {
   body.header-strip .page-header {
     padding: 104px 0 56px;
@@ -1857,5 +1673,31 @@ body.landing-page .footer-copy {
 
   body.header-strip .project-grid {
     margin-top: var(--space-8);
+  }
+}
+
+/* --- Print: light theme, everything visible --- */
+@media print {
+  :root {
+    --bg: #fff;
+    --bg-rgb: 255, 255, 255;
+    --surface: #fff;
+    --border: #ccc;
+    --text-primary: #111;
+    --text-secondary: #333;
+    --text-muted: #555;
+    --accent: #3d5c00;
+    --accent-dim: transparent;
+    --accent-glow: none;
+  }
+
+  .nav, .nav-mobile, .footer, .quick-links-rail, .cursor-halo, .skip-link {
+    display: none;
+  }
+
+  [data-aos] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
