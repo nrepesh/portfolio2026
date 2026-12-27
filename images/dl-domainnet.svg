@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 480 270">
+  <rect width="480" height="270" fill="#111118"/>
+  <text x="240" y="26" text-anchor="middle" fill="#F0F0F0" font-size="15" font-weight="bold" font-family="'Space Grotesk', sans-serif">Adapting a photo model to Quickdraw</text>
+  <text x="240" y="44" text-anchor="middle" fill="#A09897" font-size="10" font-family="monospace">ResNet-50  ·  100 labels per class  ·  mean of 3 seeds</text>
+  <line x1="74" y1="184.4" x2="440" y2="184.4" stroke="#1E1E2E" stroke-width="1"/>
+  <text x="67" y="187.9" text-anchor="end" fill="#A09897" font-size="10" font-family="monospace">60%</text>
+  <line x1="74" y1="125.2" x2="440" y2="125.2" stroke="#1E1E2E" stroke-width="1"/>
+  <text x="67" y="128.7" text-anchor="end" fill="#A09897" font-size="10" font-family="monospace">80%</text>
+  <line x1="74" y1="66" x2="440" y2="66" stroke="#1E1E2E" stroke-width="1"/>
+  <text x="67" y="69.5" text-anchor="end" fill="#A09897" font-size="10" font-family="monospace">100%</text>
+  <text x="126.3" y="229" text-anchor="middle" fill="#A09897" font-size="10" font-family="monospace">76%</text>
+  <text x="230.9" y="229" text-anchor="middle" fill="#A09897" font-size="10" font-family="monospace">80%</text>
+  <text x="335.4" y="229" text-anchor="middle" fill="#A09897" font-size="10" font-family="monospace">84%</text>
+  <text x="440" y="229" text-anchor="middle" fill="#A09897" font-size="10" font-family="monospace">88%</text>
+  <line x1="74" y1="214" x2="440" y2="214" stroke="#A09897" stroke-width="1" opacity="0.5"/>
+  <line x1="74" y1="73.7" x2="440" y2="73.7" stroke="#A09897" stroke-width="1" stroke-dasharray="4,4" opacity="0.7"/>
+  <text x="80" y="68.7" fill="#A09897" font-size="9.5" font-family="monospace">photos before adapting: 97.39%</text>
+  <circle cx="130.5" cy="198.1" r="4.5" fill="#A09897"/>
+  <text x="140.5" y="201.6" text-anchor="start" fill="#A09897" font-size="10" font-family="monospace">linear probe</text>
+  <circle cx="342" cy="166.2" r="4.5" fill="#A09897"/>
+  <text x="332" y="169.7" text-anchor="end" fill="#A09897" font-size="10" font-family="monospace">LP-FT</text>
+  <circle cx="384.3" cy="144.5" r="4.5" fill="#A09897"/>
+  <text x="374.3" y="148" text-anchor="end" fill="#A09897" font-size="10" font-family="monospace">full fine-tune</text>
+  <circle cx="350.6" cy="97.1" r="6" fill="#C9FB50"/>
+  <text x="338.6" y="98.1" text-anchor="end" fill="#C9FB50" font-size="11" font-weight="bold" font-family="monospace">LoRA</text>
+  <text x="338.6" y="111.1" text-anchor="end" fill="#A09897" font-size="9.5" font-family="monospace">trains 1.54% of weights</text>
+  <text x="257" y="252" text-anchor="middle" fill="#A09897" font-size="10" font-family="monospace">accuracy on Quickdraw</text>
+  <text x="20" y="140" text-anchor="middle" fill="#A09897" font-size="10" font-family="monospace" transform="rotate(-90 20 140)">photo accuracy kept</text>
+</svg>
